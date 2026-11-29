@@ -555,7 +555,7 @@
 
   <!-- Uniform Top Navbar -->
   <header>
-    <a href="/ui/" class="brand">
+    <a href="/ui/prep.html" class="brand">
       <div class="brand-logo">IQ</div>
       <div>
         <div class="brand-title">InterviewIQ</div>
@@ -563,7 +563,6 @@
       <span class="brand-subtitle">· Tutoring & Placement Prep Hub</span>
     </a>
     <nav class="nav-links">
-      <a href="/ui/" class="nav-link">Practice Interview</a>
       <a href="/ui/prep.html" class="nav-link active">Tutoring & Prep</a>
       <a href="/ui/admin.html" class="nav-link">Admin Portal</a>
     </nav>
@@ -671,68 +670,68 @@
     </div>
 
     <!-- ════════════════════════════════════════════════════════════════ -->
-    <!-- SECTION 2: Technical Notes & Study Materials (.pdf)              -->
+    <!-- SECTION 2: Short Tech Notes & Official Study PDFs                -->
     <!-- ════════════════════════════════════════════════════════════════ -->
     <div id="sectionNotes" style="display:none;">
       <div class="docs-grid">
 
         <div class="doc-card">
           <div>
-            <span class="doc-badge">PDF DOCUMENT</span>
-            <div class="doc-title">Operating Systems Placement Digest.pdf</div>
-            <div class="doc-desc">Comprehensive reference on Paging vs Segmentation, Mutex vs Counting Semaphores, Deadlock Coffman conditions, and CPU Scheduling algorithms.</div>
+            <span class="doc-badge">PDF · 28 PAGES</span>
+            <div class="doc-title">DSA & Interview Prep Workbook (Cheat CODE)</div>
+            <div class="doc-desc">Complete GeeksforGeeks DSA workbook covering Language Selection, Easy/Medium/Hard Problems (Arrays, Strings, Trees, Graphs, DP), Soft Skills & Interview Tips.</div>
           </div>
           <div class="doc-actions">
-            <button class="btn-doc btn-doc-view" onclick="openDocModal('os')">View Notes</button>
-            <button class="btn-doc btn-doc-download" onclick="downloadDoc('Operating_Systems_Digest.pdf', 'os')">Download PDF</button>
+            <button class="btn-doc btn-doc-view" onclick="openPdfModal('DSA & Interview Prep Workbook', '/ui/study_materials/DSA_Cheat_Code_Workbook.pdf')">View PDF</button>
+            <a class="btn-doc btn-doc-download" href="/ui/study_materials/DSA_Cheat_Code_Workbook.pdf" download="DSA_Cheat_Code_Workbook.pdf">Download PDF</a>
           </div>
         </div>
 
         <div class="doc-card">
           <div>
-            <span class="doc-badge">PDF DOCUMENT</span>
-            <div class="doc-title">DBMS & SQL Architecture Handbook.pdf</div>
-            <div class="doc-desc">Essential guide to ACID transactions, Normalization (1NF, 2NF, 3NF, BCNF), B+ Trees vs Hash Indexing, Isolation Levels, and Query Optimization.</div>
+            <span class="doc-badge">PDF · 21 PAGES</span>
+            <div class="doc-title">Algorithms Short Notes (GATE CSE)</div>
+            <div class="doc-desc">Asymptotic Notations (Big-O, Ω, Θ), Master Theorem, Divide & Conquer, Greedy Algorithms (Huffman, Kruskal, Prim, Dijkstra), Dynamic Programming & Sorting Tables.</div>
           </div>
           <div class="doc-actions">
-            <button class="btn-doc btn-doc-view" onclick="openDocModal('dbms')">View Notes</button>
-            <button class="btn-doc btn-doc-download" onclick="downloadDoc('DBMS_SQL_Handbook.pdf', 'dbms')">Download PDF</button>
+            <button class="btn-doc btn-doc-view" onclick="openPdfModal('Algorithms Short Notes (GATE CSE)', '/ui/study_materials/Algorithms_Short_Notes.pdf')">View PDF</button>
+            <a class="btn-doc btn-doc-download" href="/ui/study_materials/Algorithms_Short_Notes.pdf" download="Algorithms_Short_Notes.pdf">Download PDF</a>
           </div>
         </div>
 
         <div class="doc-card">
           <div>
-            <span class="doc-badge">PDF DOCUMENT</span>
-            <div class="doc-title">Computer Networks Protocol Standards.pdf</div>
-            <div class="doc-desc">Covers OSI vs TCP/IP models, TCP 3-Way Handshake & 4-Way Teardown, Congestion Control, DNS Resolution steps, and HTTP/1.1 vs HTTP/2 vs HTTP/3.</div>
+            <span class="doc-badge">PDF · 42 PAGES</span>
+            <div class="doc-title">Computer Networks Short Notes (GATE CSE)</div>
+            <div class="doc-desc">IPv4 & Classless CIDR Subnetting, Error Control (CRC, Hamming), Flow Control (GBN, SR), TCP 3-Way Handshake & Congestion Control, OSI vs TCP/IP & DNS/HTTP.</div>
           </div>
           <div class="doc-actions">
-            <button class="btn-doc btn-doc-view" onclick="openDocModal('cn')">View Notes</button>
-            <button class="btn-doc btn-doc-download" onclick="downloadDoc('Computer_Networks_Guide.pdf', 'cn')">Download PDF</button>
+            <button class="btn-doc btn-doc-view" onclick="openPdfModal('Computer Networks Short Notes (GATE CSE)', '/ui/study_materials/Computer_Networks_Short_Notes.pdf')">View PDF</button>
+            <a class="btn-doc btn-doc-download" href="/ui/study_materials/Computer_Networks_Short_Notes.pdf" download="Computer_Networks_Short_Notes.pdf">Download PDF</a>
           </div>
         </div>
 
         <div class="doc-card">
           <div>
-            <span class="doc-badge">PDF DOCUMENT</span>
-            <div class="doc-title">Data Structures & Algorithmic Trade-offs.pdf</div>
-            <div class="doc-desc">Big-O cheat sheet, Tree & Graph traversals (BFS, DFS, Dijkstra), Balanced BSTs, Hash Collisions resolution, and Dynamic Programming foundations.</div>
+            <span class="doc-badge">PDF · 46 PAGES</span>
+            <div class="doc-title">Operating Systems Short Notes (GATE CSE)</div>
+            <div class="doc-desc">Dual-Mode Operations, Threads & Process PCB, CPU Scheduling (FCFS, SJF, RR), Semaphores & Deadlock Coffman Conditions, Paging/TLB, Virtual Memory & Disk Scheduling.</div>
           </div>
           <div class="doc-actions">
-            <button class="btn-doc btn-doc-view" onclick="openDocModal('dsa')">View Notes</button>
-            <button class="btn-doc btn-doc-download" onclick="downloadDoc('DSA_Algorithms_CheatSheet.pdf', 'dsa')">Download PDF</button>
+            <button class="btn-doc btn-doc-view" onclick="openPdfModal('Operating Systems Short Notes (GATE CSE)', '/ui/study_materials/Operating_Systems_Short_Notes.pdf')">View PDF</button>
+            <a class="btn-doc btn-doc-download" href="/ui/study_materials/Operating_Systems_Short_Notes.pdf" download="Operating_Systems_Short_Notes.pdf">Download PDF</a>
           </div>
         </div>
 
         <div class="doc-card">
           <div>
-            <span class="doc-badge">PDF DOCUMENT</span>
-            <div class="doc-title">Behavioral STAR Framework Mastery Guide.pdf</div>
-            <div class="doc-desc">Complete handbook for campus HR rounds. Structured templates for Situation, Task, Action, and Result addressing conflict, leadership, and deadlines.</div>
+            <span class="doc-badge">PDF · 22 PAGES</span>
+            <div class="doc-title">Database Management System (DBMS) Short Notes</div>
+            <div class="doc-desc">Relational Model & Armstrong's Axioms, Normalization (1NF–BCNF), ER Mapping, SQL & Relational Algebra, B & B+ Tree Indexing, ACID Transactions & 2PL Locking.</div>
           </div>
           <div class="doc-actions">
-            <button class="btn-doc btn-doc-view" onclick="openDocModal('star')">View Notes</button>
-            <button class="btn-doc btn-doc-download" onclick="downloadDoc('STAR_Behavioral_Mastery.pdf', 'star')">Download PDF</button>
+            <button class="btn-doc btn-doc-view" onclick="openPdfModal('DBMS Short Notes (GATE CSE)', '/ui/study_materials/DBMS_Short_Notes.pdf')">View PDF</button>
+            <a class="btn-doc btn-doc-download" href="/ui/study_materials/DBMS_Short_Notes.pdf" download="DBMS_Short_Notes.pdf">Download PDF</a>
           </div>
         </div>
 
@@ -1019,8 +1018,19 @@
       document.getElementById("docModal").style.display = "flex";
     }
 
+    function openPdfModal(title, pdfUrl) {
+      document.getElementById("modalDocTitle").textContent = title;
+      const body = document.getElementById("modalDocContent");
+      body.style.padding = "0";
+      body.innerHTML = `<iframe src="${pdfUrl}" style="width:100%;height:72vh;border:none;display:block;"></iframe>`;
+      document.getElementById("docModal").style.display = "flex";
+    }
+
     function closeDocModal() {
       document.getElementById("docModal").style.display = "none";
+      const body = document.getElementById("modalDocContent");
+      body.innerHTML = "";
+      body.style.padding = "1.75rem";
     }
 
     function downloadDoc(filename, key) {

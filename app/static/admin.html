@@ -345,7 +345,7 @@
 
   <!-- Uniform Top Navbar -->
   <header>
-    <a href="/ui/" class="brand">
+    <a href="/ui/prep.html" class="brand">
       <div class="brand-logo">IQ</div>
       <div>
         <div class="brand-title">InterviewIQ</div>
@@ -353,7 +353,6 @@
       <span class="brand-subtitle">· Faculty & Placement Administration</span>
     </a>
     <nav class="nav-links">
-      <a href="/ui/" class="nav-link">Practice Interview</a>
       <a href="/ui/prep.html" class="nav-link">Tutoring & Prep</a>
       <a href="/ui/admin.html" class="nav-link active">Admin Portal</a>
     </nav>
@@ -366,10 +365,42 @@
         <h1 class="page-title">Faculty & Placement Admin Portal</h1>
         <p class="page-desc">Ingest lab manuals & syllabus documents, broadcast interview rounds, and monitor candidate assessment metrics.</p>
       </div>
-      <div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="startFreshBatch()" title="Clear previous student sessions for a new batch">
+          Start Fresh Batch
+        </button>
+        <button class="btn btn-dark" onclick="broadcastRound()">
+          Broadcast Interview Round
+        </button>
         <a href="/admin/export-csv" class="btn btn-green" download>
           Download Results (Excel/CSV)
         </a>
+      </div>
+    </div>
+
+    <!-- ── Broadcasted Practice Link Banner (Revealed on Broadcast) ── -->
+    <div id="broadcastBanner" class="card" style="display:none;margin-bottom:2rem;border:1.5px solid #2EC866;background:#F0FDF4;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:0.06em;">
+            Live Broadcast Active — Practice Interview Endpoint
+          </div>
+          <div style="font-size:1.05rem;font-weight:700;color:#0D141E;margin-top:0.25rem;">
+            Share this clickable URL with students on the same Wi-Fi / LAN or click to open Practice Room:
+          </div>
+          <div style="margin-top:0.6rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+            <a id="broadcastNetLink" href="/ui/index.html" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;font-weight:700;color:#0D141E;background:#FFFFFF;padding:0.45rem 0.85rem;border-radius:6px;border:1px solid #A7F3D0;text-decoration:none;">
+              http://localhost:8001/ui/index.html
+            </a>
+            <a id="broadcastLocalLink" href="/ui/index.html" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;font-weight:600;color:#475569;text-decoration:underline;">
+              Open Local Practice URL
+            </a>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.6rem;">
+          <button class="btn btn-outline" onclick="copyBroadcastUrl()">Copy Student Link</button>
+          <a id="broadcastLaunchBtn" href="/ui/index.html" target="_blank" class="btn btn-green">Open Practice Room →</a>
+        </div>
       </div>
     </div>
 
@@ -388,8 +419,8 @@
             <input type="text" id="techDomain" class="form-control" value="Computer Science & Engineering" readonly>
           </div>
           <div class="form-group">
-            <label class="form-label">Upload Lab Manual / Syllabus Document (TXT, CSV, MD)</label>
-            <input type="file" id="techFile" class="form-control" accept=".txt,.csv,.md,.json">
+            <label class="form-label">Upload Lab Manual / Syllabus Document (PDF, TXT, CSV, MD)</label>
+            <input type="file" id="techFile" class="form-control" accept=".pdf,.txt,.csv,.md,.json">
           </div>
           <div class="form-group">
             <label class="form-label">Or Paste Technical Questions / Lab Exercises</label>
@@ -415,8 +446,8 @@
             <input type="text" id="behDomain" class="form-control" value="Computer Science & Engineering — Situational & HR" readonly>
           </div>
           <div class="form-group">
-            <label class="form-label">Upload HR Framework / Questions File (TXT, CSV, MD)</label>
-            <input type="file" id="behFile" class="form-control" accept=".txt,.csv,.md,.json">
+            <label class="form-label">Upload HR Framework / Questions File (PDF, TXT, CSV, MD)</label>
+            <input type="file" id="behFile" class="form-control" accept=".pdf,.txt,.csv,.md,.json">
           </div>
           <div class="form-group">
             <label class="form-label">Or Paste Behavioral Questions</label>
@@ -581,6 +612,53 @@
         loadStats();
       } catch(err) {
         showToast(`Error: ${err.message}`);
+      }
+    }
+
+    async function broadcastRound() {
+      try {
+        const res = await fetch("/admin/broadcast-info");
+        if(!res.ok) throw new Error("Failed to fetch broadcast URLs");
+        const data = await res.json();
+
+        const netLink = document.getElementById("broadcastNetLink");
+        const localLink = document.getElementById("broadcastLocalLink");
+        const launchBtn = document.getElementById("broadcastLaunchBtn");
+
+        netLink.textContent = data.network_url;
+        netLink.href = data.network_url;
+        localLink.href = data.local_url;
+        launchBtn.href = data.local_url;
+
+        document.getElementById("broadcastBanner").style.display = "block";
+        showToast("Interview Round Broadcasted! Practice URL is now live.");
+      } catch(err) {
+        showToast("Error broadcasting round: " + err.message);
+      }
+    }
+
+    function copyBroadcastUrl() {
+      const url = document.getElementById("broadcastNetLink").textContent.trim();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("Copied Broadcast URL: " + url);
+      });
+    }
+
+    async function startFreshBatch() {
+      if(!confirm("Clear previous student session history to start fresh for a new batch of students?")) return;
+      const resetQs = confirm("Do you also want to reset any custom uploaded questions back to the 70 standby questions?\n\nClick OK to reset questions too, or Cancel to keep your uploaded questions.");
+      const fd = new FormData();
+      fd.append("reset_questions", resetQs ? "true" : "false");
+
+      try {
+        const res = await fetch("/admin/reset-batch", { method: "POST", body: fd });
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.detail || "Reset failed");
+        showToast(data.message);
+        loadStats();
+        loadStudentData();
+      } catch(err) {
+        showToast("Error resetting batch: " + err.message);
       }
     }
 

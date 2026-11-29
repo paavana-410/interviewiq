@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import io
+import socket
 from datetime import datetime
 from typing import Any
 
@@ -28,6 +29,7 @@ from app.models.core import (
     QuestionCategory,
     Response,
     Rubric,
+    Transcript,
 )
 from app.services.doc_ingestion import ingest_questions_from_text
 
@@ -53,8 +55,18 @@ async def upload_questions(
     if file and file.filename:
         raw_bytes = await file.read()
         try:
-            # Try utf-8 decoding first
-            content = raw_bytes.decode("utf-8", errors="ignore")
+            if file.filename.lower().endswith(".pdf"):
+                import pypdf
+                reader = pypdf.PdfReader(io.BytesIO(raw_bytes))
+                extracted = []
+                for page in reader.pages:
+                    t = page.extract_text()
+                    if t:
+                        extracted.append(t)
+                content = "\n".join(extracted)
+            else:
+                # Try utf-8 decoding first
+                content = raw_bytes.decode("utf-8", errors="ignore")
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Failed to read file: {e}")
 
@@ -271,3 +283,62 @@ def get_flashcards(category: str = "all", db: Session = Depends(get_db)):
         })
 
     return cards
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. Broadcast Endpoint & Fresh Batch Memory Reset
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _detect_lan_ip() -> str:
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception:
+        return "127.0.0.1"
+
+
+@router.get("/broadcast-info")
+def get_broadcast_info():
+    """Return the active practice interview URLs for local and LAN/Wi-Fi broadcast."""
+    lan_ip = _detect_lan_ip()
+    port = 8001
+    return {
+        "local_url": f"http://localhost:{port}/ui/index.html",
+        "network_url": f"http://{lan_ip}:{port}/ui/index.html",
+        "lan_ip": lan_ip,
+        "port": port,
+    }
+
+
+@router.post("/reset-batch")
+def reset_student_batch(
+    reset_questions: bool = Form(False),
+    db: Session = Depends(get_db),
+):
+    """Clear previous student session memory for a fresh batch of candidates.
+    Optionally resets uploaded questions back to the 70 curated standby questions.
+    """
+    db.query(DeliveryMetrics).delete()
+    db.query(ContentEvaluation).delete()
+    db.query(Transcript).delete()
+    db.query(Response).delete()
+    db.query(InterviewSession).delete()
+
+    q_deleted = 0
+    if reset_questions:
+        extra_qs = db.query(Question).filter(Question.question_id > 70).all()
+        for q in extra_qs:
+            db.query(Rubric).filter(Rubric.question_id == q.question_id).delete()
+            db.delete(q)
+            q_deleted += 1
+
+    db.commit()
+    return {
+        "success": True,
+        "sessions_cleared": True,
+        "questions_reset": q_deleted,
+        "message": "Student session memory cleared for new batch!" + (f" ({q_deleted} uploaded questions reset to standby 70.)" if reset_questions else ""),
+    }

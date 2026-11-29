@@ -68,7 +68,7 @@ def create_app() -> FastAPI:
     @app.get("/", include_in_schema=False)
     def root():
         from fastapi.responses import RedirectResponse
-        return RedirectResponse(url="/ui/")
+        return RedirectResponse(url="/ui/prep.html")
 
     @app.get("/health", tags=["meta"])
     def health():
